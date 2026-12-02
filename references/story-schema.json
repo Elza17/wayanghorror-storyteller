@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KelirStoryManifest",
+  "type": "object",
+  "required": ["seriesTitle", "headerTag", "aspectRatio", "parts"],
+  "properties": {
+    "seriesTitle": {
+      "type": "string",
+      "description": "Full episode or compilation title"
+    },
+    "headerTag": {
+      "type": "string",
+      "description": "Short 2-3 word uppercase header displayed persistently at top center"
+    },
+    "aspectRatio": {
+      "type": "string",
+      "enum": ["16:9", "9:16"],
+      "default": "16:9"
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["partNumber", "partTitle", "lines"],
+        "properties": {
+          "partNumber": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "partTitle": { "type": "string" },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "text", "durationSec", "focusLayer"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["narrator", "dialogue"]
+                },
+                "speaker": {
+                  "type": "string",
+                  "description": "Required when type is dialogue (e.g., BABE, OJAN)"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Subtitle line (keep under 14 words per cue)"
+                },
+                "durationSec": { "type": "number" },
+                "cameraAngle": {
+                  "type": "string",
+                  "enum": ["wide-silhouette", "medium-two-shot", "close-profile", "top-down"]
+                },
+                "focusLayer": {
+                  "type": "string",
+                  "enum": ["foreground", "midground", "background"]
+                },
+                "sfx": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
